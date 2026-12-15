@@ -59,6 +59,31 @@
             --no-bg: rgba(43, 20, 26, 0.9);
         }
 
+        /* ===== Hiệu ứng loang màu khi đổi giao diện sáng/tối ===== */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+            z-index: 1;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 2;
+            -webkit-mask-image: var(--theme-mask, none);
+            mask-image: var(--theme-mask, none);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+
+        html.theme-switching *,
+        html.theme-switching *::before,
+        html.theme-switching *::after {
+            transition: none !important;
+        }
+
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: rgba(29, 78, 216, 0.16);
@@ -631,34 +656,47 @@
             color: var(--muted);
         }
 
-        /* Video-inspired horizontal node timeline */
+        /* Premium milestone timeline */
         .bio-timeline-wrap {
-            margin: 14px 0 18px;
-            padding: 18px 14px 14px;
-            border-radius: 12px;
-            background: var(--pink-soft);
+            margin: 14px 0 20px;
+            padding: 26px 18px 20px;
+            border-radius: 18px;
             border: 1.5px solid var(--pink-border);
+            background: radial-gradient(120% 140% at 0% 0%, rgba(251, 191, 36, 0.14), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(192, 57, 162, 0.12), transparent 55%), var(--pink-soft);
+            box-shadow: 0 10px 30px rgba(157, 43, 132, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.6);
             overflow-x: auto;
         }
-
         .bio-timeline-track {
+            --p: 0;
             position: relative;
             display: grid;
             grid-template-columns: repeat(4, minmax(150px, 1fr));
             gap: 8px;
-            min-width: 600px;
+            min-width: 620px;
         }
-
         .bio-timeline-line {
             position: absolute;
-            top: 40px;
+            top: 25px;
             left: 12.5%;
             right: 12.5%;
-            height: 2px;
+            height: 6px;
+            border-radius: 999px;
             background: var(--pink-border);
+            opacity: 0.55;
             z-index: 0;
         }
-
+        .bio-timeline-line::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: calc(100% * var(--p));
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--pink-btn), #f59e0b);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.55);
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
         .bio-node-btn {
             position: relative;
             z-index: 1;
@@ -669,127 +707,160 @@
             background: transparent;
             border: none;
             box-shadow: none;
-            padding: 4px 8px;
+            padding: 4px 8px 8px;
             min-height: auto;
             color: var(--text);
-            border-radius: 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
         }
-
         @media (hover: hover) {
             .bio-node-btn:hover {
-                transform: translateY(-3px);
-                background: var(--blue-hover-bg);
+                transform: translateY(-4px);
+                background: transparent;
                 border-color: transparent;
-                color: var(--blue-hover-text);
                 box-shadow: none;
+                color: var(--text);
+            }
+            .bio-node-btn:hover .bio-node-ring {
+                box-shadow: 0 8px 20px rgba(192, 57, 162, 0.35);
             }
         }
-
-        .bio-node-top {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--pink-deep);
-            line-height: 1.25;
-            margin-bottom: 8px;
-        }
-
-        .bio-node-btn.active .bio-node-top {
-            color: #d97706;
-        }
-
-        body.dark-theme .bio-node-btn.active .bio-node-top {
-            color: #fbbf24;
-        }
-
         .bio-node-ring {
-            width: 24px;
-            height: 24px;
-            border-radius: 999px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid transparent;
-            margin-bottom: 8px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            background: var(--surface-elevated);
+            border: 3px solid var(--pink-border);
+            color: var(--pink-deep);
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(157, 43, 132, 0.15);
+            transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
         }
-
+        .bio-node-btn.done .bio-node-ring {
+            background: linear-gradient(135deg, var(--pink-btn), #e060c4);
+            border-color: transparent;
+            color: #fff;
+        }
         .bio-node-btn.active .bio-node-ring {
-            border-color: #d97706;
-            transform: scale(1.08);
+            background: linear-gradient(135deg, #fde68a, #f59e0b);
+            border-color: #fff;
+            color: #5b3a00;
+            transform: scale(1.14);
+            animation: bioPulse 2.2s ease-in-out infinite;
         }
-
-        body.dark-theme .bio-node-btn.active .bio-node-ring {
-            border-color: #fbbf24;
+        @keyframes bioPulse {
+            0%, 100% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.28), 0 10px 24px rgba(245, 158, 11, 0.45); }
+            50% { box-shadow: 0 0 0 11px rgba(245, 158, 11, 0.08), 0 10px 24px rgba(245, 158, 11, 0.45); }
         }
-
-        .bio-node-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 999px;
-            background: var(--pink-deep);
-            transition: background 0.2s ease, transform 0.2s ease;
+        .bio-node-top {
+            font-size: 14.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 3px;
+            color: var(--text);
         }
-
-        .bio-node-btn.active .bio-node-dot {
-            background: #d97706;
-            transform: scale(1.15);
-        }
-
-        body.dark-theme .bio-node-btn.active .bio-node-dot {
-            background: #fbbf24;
-        }
-
+        .bio-node-btn.active .bio-node-top { color: #b45309; }
+        body.dark-theme .bio-node-btn.active .bio-node-top { color: #fbbf24; }
         .bio-node-sub {
             font-size: 12px;
             color: var(--muted);
             line-height: 1.3;
-            max-width: 155px;
+            max-width: 150px;
         }
 
+        /* Gold-framed detail card with illustration */
         .bio-detail-card {
-            padding: 16px 18px;
-            border-radius: 12px;
-            background: var(--surface-elevated);
-            border: 1.5px solid var(--pink-border);
-            border-left: 5px solid #d97706;
-            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+            gap: 20px;
+            align-items: center;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.13), transparent 60%), var(--surface-elevated);
+            border: 2px solid #e8b43a;
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.14), 0 14px 34px rgba(217, 119, 6, 0.16);
         }
-
+        .bio-detail-card > * { animation: bioIn 0.45s ease both; }
+        @keyframes bioIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+        .bio-art {
+            padding: 5px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fde68a, #d97706 50%, #fcd34d);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+        }
+        .bio-art-inner {
+            position: relative;
+            border-radius: 11px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #0b3a5b;
+        }
+        .bio-art-inner svg, .bio-art-inner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .bio-art-inner img { object-fit: cover; }
         .bio-detail-head {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 8px;
         }
-
         .bio-detail-title {
             margin: 0;
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 22px;
+            font-weight: 800;
             color: var(--text);
         }
-
-        .bio-detail-en {
-            font-size: 13.5px;
+        .bio-tag {
+            font-size: 12.5px;
             font-weight: 700;
-            color: var(--pink-deep);
-            background: var(--pink-tint);
-            padding: 3px 10px;
+            color: #92400e;
+            background: rgba(251, 191, 36, 0.28);
+            padding: 3px 11px;
             border-radius: 999px;
         }
-
-        .bio-detail-list {
-            margin: 8px 0 0;
-            padding-left: 20px;
-            font-size: 15px;
-            line-height: 1.65;
+        body.dark-theme .bio-tag { color: #fde68a; }
+        .bio-point {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: var(--pink-tint);
+            border-left: 4px solid var(--pink-btn);
         }
-
-            .bio-detail-list li {
-                margin: 5px 0;
-            }
+        .bio-point.fn { border-left-color: #d97706; }
+        .bio-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--pink-deep);
+            margin-bottom: 2px;
+        }
+        .bio-point.fn .bio-label { color: #b45309; }
+        body.dark-theme .bio-point.fn .bio-label { color: #fbbf24; }
+        .bio-point p { margin: 0; font-size: 15px; line-height: 1.6; }
+        @media (max-width: 680px) {
+            .bio-detail-card { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bio-node-btn.active .bio-node-ring, .bio-detail-card > * { animation: none; }
+        }
 
         .video-frame-wrap {
             position: relative;
@@ -1559,6 +1630,171 @@
                 max-width: 100%;
             }
         }
+    
+        /* ===== Smooth & polished layer ===== */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, Tahoma, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        body:not(.dark-theme) {
+            background: radial-gradient(900px 480px at 8% -6%, rgba(241, 192, 232, 0.38), transparent 60%), radial-gradient(800px 460px at 100% 8%, rgba(253, 230, 138, 0.22), transparent 60%), var(--bg);
+            background-attachment: fixed;
+        }
+        ::selection { background: rgba(192, 57, 162, 0.28); }
+        :focus-visible { outline: 3px solid rgba(192, 57, 162, 0.4); outline-offset: 2px; border-radius: 8px; }
+        * { scrollbar-width: thin; scrollbar-color: var(--pink-border) transparent; }
+        *::-webkit-scrollbar { width: 9px; height: 9px; }
+        *::-webkit-scrollbar-thumb { background: var(--pink-border); border-radius: 999px; }
+
+        header {
+            background: linear-gradient(120deg, var(--pink-bar), rgba(255, 255, 255, 0.55));
+            backdrop-filter: blur(14px) saturate(1.3);
+            -webkit-backdrop-filter: blur(14px) saturate(1.3);
+            box-shadow: 0 6px 24px rgba(157, 43, 132, 0.12);
+        }
+        body.dark-theme header { background: var(--pink-bar); }
+
+        button, .btn-link { font-family: inherit; border-radius: 10px; }
+        @media (hover: hover) {
+            button:hover, .btn-link:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 18px -6px var(--blue-hover-shadow);
+            }
+        }
+        button:active, .btn-link:active { transform: translateY(0) scale(0.98); }
+        .btn-pri { background-image: linear-gradient(135deg, var(--pink-btn), #d855bb); }
+
+        #prog { height: 6px; border-radius: 0 0 999px 999px; overflow: hidden; }
+        #bar {
+            background: linear-gradient(90deg, #f1c0e8, #c039a2 70%, #f59e0b);
+            border-radius: 999px;
+            box-shadow: 0 0 12px rgba(192, 57, 162, 0.5);
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-panel { border-radius: 18px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(157, 43, 132, 0.09); }
+        nav button { border-radius: 12px; transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease; }
+
+        .sec { animation-duration: 0.45s; }
+        .sec-title-row h2 { letter-spacing: -0.01em; }
+        .badge-time { box-shadow: 0 3px 10px rgba(157, 43, 132, 0.12); }
+
+        .sub-switcher { gap: 8px; }
+        .sub-tab-btn { border-radius: 999px; transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+        .sub-pane.active { animation: fadeSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(157, 43, 132, 0.07), 0 1px 3px rgba(157, 43, 132, 0.06);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card:hover { box-shadow: 0 14px 36px rgba(157, 43, 132, 0.13), 0 2px 6px rgba(157, 43, 132, 0.08); border-color: var(--pink-border); }
+        .sec.on .card { animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .sec.on .card:nth-of-type(2) { animation-delay: 0.06s; }
+        .sec.on .card:nth-of-type(3) { animation-delay: 0.12s; }
+        .sec.on .card:nth-of-type(4) { animation-delay: 0.18s; }
+        .sec.on .card:nth-of-type(n+5) { animation-delay: 0.24s; }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: none; }
+        }
+
+        select, input[type="text"], input[type="password"] { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        select:focus, input:focus { box-shadow: 0 0 0 4px rgba(192, 57, 162, 0.16); }
+        .ext-table { border-radius: 14px; overflow: hidden; }
+        .ext-table tbody tr { transition: background 0.2s ease; }
+        .ext-table tbody tr:hover { background: var(--pink-tint); }
+        details.tn { border-radius: 14px; }
+        .video-frame-wrap { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .sec.on .card, .sub-pane.active { animation: none; }
+        }
+    
+        /* ===== Premium layer 2 ===== */
+        body:not(.dark-theme)::before, body:not(.dark-theme)::after {
+            content: ""; position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
+        }
+        body:not(.dark-theme)::before {
+            width: 520px; height: 520px; left: -160px; top: 28%;
+            background: radial-gradient(circle, rgba(246, 184, 234, 0.55), transparent 70%);
+            animation: blobA 20s ease-in-out infinite alternate;
+        }
+        body:not(.dark-theme)::after {
+            width: 480px; height: 480px; right: -140px; bottom: -120px;
+            background: radial-gradient(circle, rgba(253, 224, 120, 0.45), transparent 70%);
+            animation: blobB 24s ease-in-out infinite alternate;
+        }
+        @keyframes blobA { to { transform: translate(90px, -70px) scale(1.15); } }
+        @keyframes blobB { to { transform: translate(-80px, -60px) scale(1.2); } }
+
+        header { animation: headerIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes headerIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+        .unit-tag {
+            background: linear-gradient(135deg, #f7c8ee, #e58fd3);
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            box-shadow: 0 6px 16px rgba(192, 57, 162, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        header h1, .sec-title-row h2 {
+            background: linear-gradient(90deg, #7a1f68, #c039a2 60%, #d97706);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+        }
+        body.dark-theme header h1, body.dark-theme .sec-title-row h2 {
+            background-image: linear-gradient(90deg, #f4a8e4, #fbbf24);
+        }
+        header h1 { font-weight: 800; }
+
+        nav button { padding: 11px 14px; }
+        @media (hover: hover) {
+            nav button:hover { transform: translateX(4px); box-shadow: 0 8px 18px rgba(157, 43, 132, 0.16); }
+        }
+        nav button.on {
+            background: linear-gradient(135deg, var(--pink-main), rgba(253, 224, 120, 0.45));
+            box-shadow: inset 4px 0 0 var(--pink-btn), 0 10px 22px rgba(157, 43, 132, 0.2);
+        }
+
+        .card {
+            background: linear-gradient(160deg, rgba(251, 191, 36, 0.07), transparent 42%), var(--card);
+            border-left-color: var(--pink-btn);
+            padding: 24px;
+        }
+        .card h3 { font-weight: 800; letter-spacing: -0.005em; }
+        body.dark-theme .card { box-shadow: 0 0 0 1px rgba(244, 168, 228, 0.07), 0 14px 34px rgba(0, 0, 0, 0.42); }
+
+        .fc { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        @media (hover: hover) { .fc:hover { transform: translateY(-5px); } }
+        .fc-front, .fc-back { border-radius: 18px; box-shadow: 0 8px 22px rgba(157, 43, 132, 0.1); }
+        .fc-front {
+            background: linear-gradient(150deg, var(--surface-elevated), var(--pink-soft));
+            box-shadow: inset 0 5px 0 var(--pink-btn), 0 8px 22px rgba(157, 43, 132, 0.1);
+        }
+        .fc-back { background: linear-gradient(150deg, var(--pink-soft), rgba(253, 224, 120, 0.22)); }
+
+        .chip { border-radius: 999px; padding: 7px 18px; background: linear-gradient(180deg, var(--card), var(--pink-soft)); }
+        @media (hover: hover) { .chip:hover { transform: translateY(-3px); } .slot:hover { transform: translateY(-2px); } }
+        .chip.sel { background: linear-gradient(135deg, var(--pink-main), #fde68a); }
+        .slot { border-radius: 12px; }
+        .slot.f { background: linear-gradient(135deg, var(--pink-main), rgba(253, 224, 120, 0.55)); }
+
+        .btn-pri { box-shadow: 0 8px 20px rgba(192, 57, 162, 0.35); }
+        .foot-flex { margin-top: 8px; }
+        .tn { border-radius: 16px; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.1); }
+        .timer-pill { box-shadow: 0 4px 14px rgba(157, 43, 132, 0.12); }
+
+        @media (max-width: 640px) {
+            .card { padding: 16px; border-radius: 16px; }
+            .bio-detail-card { padding: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body::before, body::after, header { animation: none !important; }
+        }
     </style>
 </head>
 <body class="student">
@@ -1665,45 +1901,65 @@
                     const BIOMIMICRY_ITEMS = [
                       {
                         id: "kingfisher",
-                        viName: "Chim bói cá",
-                        enName: "Kingfisher",
-                        subLabel: "Mỏ thuôn nhọn",
-                        form: "Streamlined, narrow, wedge-shaped beak (Mỏ thuôn dài, nhọn và vát đều).",
-                        naturalFunction: "Slices cleanly into water from air with minimal splash, spray, or water turbulence when diving for fish.",
+                        name: "Kingfisher",
+                        tag: "Diving · Aerodynamics",
+                        subLabel: "Streamlined beak",
+                        photo: "",
+                        form: "A long, narrow, wedge-shaped beak that tapers evenly to a point.",
+                        naturalFunction: "Slices cleanly into water from the air with minimal splash, spray, or turbulence when diving for fish.",
                         tableForm: "<b>Kingfisher</b> — Streamlined beak",
                         tableFunction: "Slices into water with minimal splash or turbulence."
                       },
                       {
                         id: "feathers_wings",
-                        viName: "Lông và cánh chim",
-                        enName: "Bird Feathers & Wings",
-                        subLabel: "Cánh & lông bất đối xứng",
-                        form: "Lightweight asymmetrical feathers and curved wing airfoil structures (Lông vũ và cánh có cấu trúc bất đối xứng nhẹ).",
+                        name: "Bird Feathers & Wings",
+                        tag: "Flight · Lift",
+                        subLabel: "Asymmetrical feathers",
+                        photo: "",
+                        form: "Lightweight, asymmetrical feathers and curved wing (airfoil) structures.",
                         naturalFunction: "Generates aerodynamic lift, adjusts smoothly under changing airflow, and supports gliding or flight.",
                         tableForm: "<b>Bird Feathers &amp; Wings</b> — Lightweight asymmetrical structure",
                         tableFunction: "Adjusts smoothly under airflow to generate lift and flight efficiency."
                       },
                       {
                         id: "shark_skin",
-                        viName: "Da cá mập",
-                        enName: "Shark Skin",
-                        subLabel: "Vảy răng nhỏ li ti",
-                        form: "Microscopic tooth-like riblets (dermal denticles) covering the skin surface (Lớp vảy nhỏ li ti dạng rãnh răng cưa).",
-                        naturalFunction: "Channels water flow smoothly along the body to reduce drag and resists bacterial or algae buildup.",
+                        name: "Shark Skin",
+                        tag: "Swimming · Low drag",
+                        subLabel: "Tiny tooth-like riblets",
+                        photo: "",
+                        form: "Microscopic tooth-like riblets (dermal denticles) covering the skin surface.",
+                        naturalFunction: "Channels water flow smoothly along the body to reduce drag and resists bacteria or algae buildup.",
                         tableForm: "<b>Shark Skin</b> — Tiny tooth-like riblets",
                         tableFunction: "Channels water flow to cut drag and resists bacterial buildup."
                       },
                       {
                         id: "burdock_burrs",
-                        viName: "Gai của cây ngưu bàng",
-                        enName: "Burdock Burrs",
-                        subLabel: "Móc gai bám lông",
-                        form: "Curved, hook-tipped spines on seed burrs (Các đầu gai cong dạng móc nhỏ trên quả/gai).",
-                        naturalFunction: "Hooks onto passing animal fur or clothing easily to carry seeds far away for dispersal.",
+                        name: "Burdock Burrs",
+                        tag: "Seed dispersal · Grip",
+                        subLabel: "Tiny curved hooks",
+                        photo: "",
+                        form: "Curved, hook-tipped spines covering the seed burr.",
+                        naturalFunction: "Hooks onto passing animal fur or clothing to carry seeds far away for dispersal.",
                         tableForm: "<b>Burdock Burrs</b> — Tiny curved hooks",
                         tableFunction: "Clings to animal fur to spread seeds across distances."
                       }
                     ];
+
+                    const bioSvg = (c1, c2, inner, label) => `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><defs><linearGradient id="bioBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="240" height="180" fill="url(#bioBg)"/>${inner}</svg>`;
+                    const f1 = n => n.toFixed(1);
+                    const BIO_ART = {
+                      kingfisher: () => bioSvg("#d4f0fb", "#9bd8ef", `
+                        <rect y="122" width="240" height="58" fill="#1e88c7"/><path d="M0 122q20-7 40 0t40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#bfe6fa" stroke-width="3"/>
+                        <g transform="rotate(35 120 70)"><ellipse cx="90" cy="70" rx="42" ry="19" fill="#1aa6b7"/><ellipse cx="92" cy="80" rx="30" ry="9" fill="#f08a24"/><circle cx="132" cy="66" r="17" fill="#1aa6b7"/><circle cx="134" cy="73" r="6" fill="#f08a24"/><polygon points="146,61 215,70 146,75" fill="#263238"/><circle cx="139" cy="62" r="3.4" fill="#fff"/><circle cx="140" cy="62" r="1.7" fill="#111"/></g>
+                        <ellipse cx="198" cy="124" rx="13" ry="3" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="198" cy="124" rx="25" ry="5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>`, "Kingfisher diving into water"),
+                      feathers_wings: () => bioSvg("#bfe3f7", "#eaf6fd", `
+                        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"><path d="M8 82C60 42 150 32 232 82"/><path d="M8 60C70 20 160 12 232 62"/><path d="M8 128C80 138 160 138 232 124"/></g>
+                        <path d="M40 105C70 62 150 52 205 98C150 94 90 110 40 105Z" fill="#f6efe3" stroke="#9a6b2f" stroke-width="2.5"/>
+                        <line x1="125" y1="90" x2="125" y2="38" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><polygon points="125,26 114,44 136,44" fill="#f59e0b"/><text x="138" y="40" font-size="12" font-weight="800" fill="#b45309" font-family="Arial,sans-serif">LIFT</text>
+                        <g transform="translate(168 156) rotate(-28)"><path d="M0 0C14-6 46-6 60 0C46 12 14 12 0 0Z" fill="#fff" stroke="#9a6b2f" stroke-width="1.6"/><line x1="-12" y1="0" x2="60" y2="0" stroke="#9a6b2f" stroke-width="2"/></g>`, "Wing airfoil with airflow and a feather"),
+                      shark_skin: () => { let s = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) { const x = 14 + c * 32 + (r % 2) * 16, y = 26 + r * 24; s += `<path d="M${x} ${y - 10}L${x + 24} ${y}L${x} ${y + 10}Q${x + 6} ${y} ${x} ${y - 10}Z" fill="#a9d1e3"/><path d="M${x + 3} ${y - 4}H${x + 18}M${x + 2} ${y}H${x + 21}M${x + 3} ${y + 4}H${x + 18}" stroke="#3f7a96" stroke-width="1.4" stroke-linecap="round"/>`; } return bioSvg("#0b3a5b", "#1a6a8f", s + `<text x="12" y="172" font-size="11" font-weight="800" fill="#d9f0ff" font-family="Arial,sans-serif">WATER FLOW →</text>`, "Shark skin denticles"); },
+                      burdock_burrs: () => { let sp = ""; for (let i = 0; i < 26; i++) { const a = i * Math.PI * 2 / 26, c = Math.cos(a), s = Math.sin(a); sp += `<path d="M${f1(120 + 28 * c)} ${f1(90 + 28 * s)}L${f1(120 + 54 * c)} ${f1(90 + 54 * s)}q${f1(4 * c - 6 * s)} ${f1(4 * s + 6 * c)} ${f1(-8 * s)} ${f1(8 * c)}" fill="none" stroke="#5a3a1d" stroke-width="2.2" stroke-linecap="round"/>`; } return bioSvg("#e8f1d4", "#c7da9f", `<g fill="none" stroke="#b9772e" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M160 6C174 50 150 90 164 130S158 170 160 178"/><path d="M182 6C196 50 172 90 186 130S180 170 182 178"/><path d="M204 6C218 50 194 90 208 130S202 170 204 178"/></g><circle cx="120" cy="90" r="31" fill="#7a4b2a"/>` + sp, "Burdock burr hooked onto fur"); }
+                    };
 
                     const VOCAB_CARDS = [
                       { w: "evolve", ipa: "/ɪˈvɑːlv/", pos: "v.", def: "to develop gradually, often into a better or more advanced state", syn: "develop, adapt over time", ex: "Over millions of years, certain reptiles evolved feather-like structures." },
@@ -2600,8 +2856,87 @@
                     applyProjectorZoom(Boolean(saved.isProjectorZoom));
 
                     darkBtn.addEventListener("click", () => {
-                      applyDarkTheme(!isDarkTheme);
-                      saveState();
+                      const next = !isDarkTheme;
+                      const commit = () => {
+                        applyDarkTheme(next);
+                        saveState();
+                      };
+
+                      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                      if (!document.startViewTransition || reduceMotion) {
+                        commit();
+                        return;
+                      }
+
+                      const W = window.innerWidth;
+                      const H = window.innerHeight;
+                      const rect = darkBtn.getBoundingClientRect();
+
+                      // Các điểm loang: 1 điểm ở nút bấm + mỗi ô của lưới 3x3 một điểm ngẫu nhiên
+                      const blobs = [{
+                        x: rect.left + rect.width / 2,
+                        y: rect.top + rect.height / 2,
+                        delay: 0,
+                        dur: 1900,
+                        max: Math.hypot(W, H) * 0.6
+                      }];
+                      const cols = 3, rows = 3;
+                      const cellW = W / cols, cellH = H / rows;
+                      const cellMax = Math.hypot(cellW, cellH) * 1.1;
+                      for (let r = 0; r < rows; r++) {
+                        for (let c = 0; c < cols; c++) {
+                          blobs.push({
+                            x: (c + 0.15 + Math.random() * 0.7) * cellW,
+                            y: (r + 0.15 + Math.random() * 0.7) * cellH,
+                            delay: 150 + Math.random() * 650,
+                            dur: 1400 + Math.random() * 500,
+                            max: cellMax
+                          });
+                        }
+                      }
+
+                      const root = document.documentElement;
+                      root.classList.add("theme-switching");
+                      const transition = document.startViewTransition(commit);
+
+                      const FEATHER = 70; // độ mờ mép loang (px) cho mượt
+                      const ease = t => -(Math.cos(Math.PI * t) - 1) / 2; // easeInOutSine: êm lúc bắt đầu và kết thúc
+                      const drawMask = (now, t0) => {
+                        const layers = [];
+                        let allDone = true;
+                        blobs.forEach(b => {
+                          const t = Math.min(Math.max((now - t0 - b.delay) / b.dur, 0), 1);
+                          if (t < 1) allDone = false;
+                          const rad = ease(t) * (b.max + FEATHER);
+                          if (rad > 0.5) {
+                            const inner = Math.max(rad - FEATHER, 0);
+                            layers.push(`radial-gradient(circle at ${b.x.toFixed(1)}px ${b.y.toFixed(1)}px, #000 ${inner.toFixed(1)}px, transparent ${rad.toFixed(1)}px)`);
+                          }
+                        });
+                        root.style.setProperty("--theme-mask", layers.length ? layers.join(",") : "linear-gradient(transparent, transparent)");
+                        return allDone;
+                      };
+
+                      // Tổng thời gian hiệu ứng
+                      const total = Math.max(...blobs.map(bl => bl.delay + bl.dur)) + 150;
+
+                      transition.ready.then(() => {
+                        // Giữ view transition "sống" đủ lâu (nếu không trình duyệt sẽ kết thúc ngay sau 1 khung hình)
+                        root.animate(
+                          { opacity: [1, 1] },
+                          { duration: total, pseudoElement: "::view-transition-new(root)" }
+                        );
+                        const t0 = performance.now();
+                        const tick = now => {
+                          if (!drawMask(now, t0)) requestAnimationFrame(tick);
+                        };
+                        requestAnimationFrame(tick);
+                      }).catch(() => {});
+
+                      transition.finished.finally(() => {
+                        root.classList.remove("theme-switching");
+                        root.style.removeProperty("--theme-mask");
+                      });
                     });
 
                     zoomBtn.addEventListener("click", () => {
@@ -3196,10 +3531,12 @@
                       function selectBioItem(idx) {
                         activeBioIndex = idx;
                         const item = BIOMIMICRY_ITEMS[idx];
+                        tlTrack.style.setProperty("--p", idx / (BIOMIMICRY_ITEMS.length - 1));
 
                         nodeBtns.forEach((btn, i) => {
                           const isAct = i === idx;
                           btn.classList.toggle("active", isAct);
+                          btn.classList.toggle("done", i < idx);
                           btn.setAttribute("aria-selected", String(isAct));
                         });
 
@@ -3208,14 +3545,15 @@
                         });
 
                         detailCard.innerHTML = `
-                          <div class="bio-detail-head">
-                            <h4 class="bio-detail-title">${item.viName}</h4>
-                            <span class="bio-detail-en">${item.enName}</span>
+                          <div class="bio-art"><div class="bio-art-inner">${BIO_ART[item.id]()}${item.photo ? `<img src="${item.photo}" alt="${item.name}" onerror="this.remove()">` : ""}</div></div>
+                          <div class="bio-detail-body">
+                            <div class="bio-detail-head">
+                              <h4 class="bio-detail-title">${item.name}</h4>
+                              <span class="bio-tag">${item.tag}</span>
+                            </div>
+                            <div class="bio-point"><span class="bio-label">Form</span><p>${item.form}</p></div>
+                            <div class="bio-point fn"><span class="bio-label">Natural Function</span><p>${item.naturalFunction}</p></div>
                           </div>
-                          <ul class="bio-detail-list">
-                            <li><b>Form (Hình thái):</b> ${item.form}</li>
-                            <li><b>Natural Function (Chức năng tự nhiên):</b> ${item.naturalFunction}</li>
-                          </ul>
                         `;
 
                         saveState();
@@ -3228,8 +3566,8 @@
                         btn.setAttribute("role", "tab");
                         btn.setAttribute("aria-selected", String(idx === activeBioIndex));
                         btn.innerHTML = `
-                          <span class="bio-node-top">${item.viName}</span>
-                          <span class="bio-node-ring" aria-hidden="true"><span class="bio-node-dot"></span></span>
+                          <span class="bio-node-ring" aria-hidden="true">${idx + 1}</span>
+                          <span class="bio-node-top">${item.name}</span>
                           <span class="bio-node-sub">${item.subLabel}</span>
                         `;
                         btn.addEventListener("click", () => selectBioItem(idx));
