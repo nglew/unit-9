@@ -1423,7 +1423,7 @@
                 <span class="unit-tag">🪶 UNIT 9</span>
                 <div>
                     <h1>Form and Function · Pathways 2 R&amp;W</h1>
-                    <small>✨ Explore the Theme, Flashcards &amp; Reading 1, Flying Reptiles &amp; Biomimicry</small>
+                    <small>✨ Explore the Theme, Flashcards, Flying Reptiles &amp; Biomimicry</small>
                 </div>
             </div>
 
@@ -1506,7 +1506,7 @@
     <div id="toast" class="toast-notice" role="status" aria-live="polite"></div>
 
     <script>
-                    const STORAGE_KEY = "pathways2_unit9_en_aligned_v6";
+                    const STORAGE_KEY = "pathways2_unit9_en_aligned_v8";
                     const TEACHER_PIN = "1234";
                     let memoryFallback = {};
 
@@ -1528,99 +1528,109 @@
                       { w: "prey", ipa: "/preɪ/", pos: "n.", def: "an animal that is hunted by other animals for food", syn: "quarry, hunted animal", ex: "Small forest lizards are common prey for tree snakes and hawks." }
                     ];
 
-                    const PART_2B_SUB = {
-                      id: "sub2b",
-                      tabLabel: "📖 2b · Reading 1: What Are Feathers For?",
-                      title: "Part 2b: Reading 1: What Are Feathers For?",
-                      min: "25 min",
-                      passage: {
-                        title: "📜 Reading 1: What Are Feathers For? (Pathways 2, Unit 9)",
-                        paragraphs: [
-                          "<b>A.</b> Paleontologists have found fossils of a 125-million-year-old theropod dinosaur with a thin <span class='v-hl' data-tip='layer (n.): a covering or sheet of material'>layer</span> of hair-like filaments on its back—<span class='v-hl' data-tip='evidence (n.): facts or signs that help prove something'>evidence</span> of primitive feathers that <span class='v-hl' data-tip='evolve (v.): develop gradually over generations'>evolved</span> long before modern birds.",
-                          "<b>B. Insulation:</b> Some paleontologists speculate that feathers began as insulation. Fossils of theropods with front limbs spread over nests suggest they kept young warm, just as modern birds keep a soft layer of down feathers close to their bodies.",
-                          "<b>C. Attraction:</b> Another <span class='v-hl' data-tip='theory (n.): an explanation intended to explain something'>theory</span> is that feathers evolved for <span class='v-hl' data-tip='display (n.): an arrangement or show meant to be seen'>display</span>. Peacocks spread colorful tails to <span class='v-hl' data-tip='attract (v.): draw attention or a mate'>attract</span> mates, and fossilized pigment sacs called <i>melanosomes</i> show ancient feathers had color too.",
-                          "<b>D. Flight:</b> Modern flight feathers are <span class='v-hl' data-tip='flexible (adj.): able to bend easily without breaking'>flexible</span> on one side and stiff on the other, helping create lift. While 150-million-year-old <i>Anchiornis</i> had symmetrical feathers and probably could not fly, a movable wrist bone gave it a key <span class='v-hl' data-tip='advantage (n.): a benefit or gain'>advantage</span> for folding its arms—a <span class='v-hl' data-tip='characteristic (n.): a distinguishing feature'>characteristic</span> shared with modern birds."
+                    const PART2_SUBTABS = [
+                      {
+                        id: "a",
+                        tabLabel: "a. Vocabulary",
+                        title: "Part 2 · a. Vocabulary",
+                        min: "15 min",
+                        flashcards: VOCAB_CARDS,
+                        cards: [
+                          {
+                            id: "c_p2_chips",
+                            title: "🧩 Building Vocabulary (Exercise A)",
+                            inst: "Drag a word card or tap a word then tap a blank slot to place it (one extra word is included).",
+                            type: "chips",
+                            chips: ["evidence", "layer", "flexible", "advantage", "clue", "display", "attract"],
+                            items: [
+                              { q: "1. Fossils provide ___ that primitive feathers existed millions of years ago.", slot: "evidence" },
+                              { q: "2. A soft ___ of feathers helps birds stay warm in cold weather.", slot: "layer" },
+                              { q: "3. Flight feathers are stiff on one side and ___ on the other.", slot: "flexible" },
+                              { q: "4. Bright colors and patterns help male birds ___ a mate.", slot: "attract" },
+                              { q: "5. A small wrist bone gave scientists a ___ about how early wings folded.", slot: "clue" },
+                              { q: "6. Gliding gives forest animals an ___ when escaping predators.", slot: "advantage" }
+                            ]
+                          }
                         ]
                       },
-                      cards: [
-                        {
-                          id: "c_p2_subheads",
-                          title: "🧭 2.1 Predicting & Skimming Subheads",
-                          inst: "Match each subhead from the reading with how feathers serve that function.",
-                          type: "select",
-                          items: [
-                            { q: "1. Subhead 'Insulation' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Trap body heat to keep animals warm", exp: "Insulation keeps body heat in, as seen with down feathers or theropods covering nests." },
-                            { q: "2. Subhead 'Attraction' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Use bright colors or patterns to draw mates", exp: "Attraction involves visual displays and color (such as melanosomes and tail displays) to attract mates." },
-                            { q: "3. Subhead 'Flight' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Shape and arrange feathers for lift and gliding", exp: "Flight relates to wing/feather structure, lift, and folding/gliding mechanics." }
-                          ]
-                        },
-                        {
-                          id: "c_p2_chips",
-                          title: "🧩 2.2 Building Vocabulary (Exercise A)",
-                          inst: "Drag a word card or tap a word then tap a blank slot to place it (one extra word is included).",
-                          type: "chips",
-                          chips: ["evidence", "layer", "flexible", "advantage", "clue", "display", "attract"],
-                          items: [
-                            { q: "1. Fossils provide ___ that primitive feathers existed millions of years ago.", slot: "evidence" },
-                            { q: "2. A soft ___ of feathers helps birds stay warm in cold weather.", slot: "layer" },
-                            { q: "3. Flight feathers are stiff on one side and ___ on the other.", slot: "flexible" },
-                            { q: "4. Bright colors and patterns help male birds ___ a mate.", slot: "attract" },
-                            { q: "5. A small wrist bone gave scientists a ___ about how early wings folded.", slot: "clue" },
-                            { q: "6. Gliding gives forest animals an ___ when escaping predators.", slot: "advantage" }
-                          ]
-                        },
-                        {
-                          id: "c_p2_comp",
-                          title: "🎯 2.3 Understanding the Reading",
-                          inst: "Select the best answer for each comprehension question.",
-                          type: "mcq",
-                          items: [
-                            {
-                              q: "1. What is the main idea of the reading passage?",
-                              opts: [
-                                "Feathers mainly evolved for warmth rather than flight.",
-                                "Feathers evolved because they perform several functions, including insulation, attraction, and flight.",
-                                "Only modern birds have feathers with distinct colors and shapes."
-                              ],
-                              ans: 1,
-                              exp: "The passage explains that feathers evolved for multiple functions—insulation, attraction, and flight."
-                            },
-                            {
-                              q: "2. What did melanosomes in theropod fossils show?",
-                              opts: [
-                                "Ancient feathers contained pigment sacs that gave them color.",
-                                "Theropods could fly nonstop across oceans.",
-                                "Fossil feathers were made of solid metal."
-                              ],
-                              ans: 0,
-                              exp: "Melanosomes are microscopic pigment sacs that give feathers their color."
-                            },
-                            {
-                              q: "3. Why could Anchiornis probably not fly well?",
-                              opts: [
-                                "Its feathers were symmetrical on both sides rather than asymmetrical for lift.",
-                                "It had no feathers on its arms or tail.",
-                                "It lived exclusively underwater."
-                              ],
-                              ans: 0,
-                              exp: "Asymmetrical feathers help generate lift in modern flying birds."
-                            }
-                          ]
-                        },
-                        {
-                          id: "c_p2_theory",
-                          title: "🔎 2.4 Reading Skill: Theories vs. Facts",
-                          inst: "Decide whether each statement is a Fact or a Theory.",
-                          type: "select",
-                          items: [
-                            { q: "1. Fossils of a 125-million-year-old theropod show a thin layer of filaments on its back. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Fact", exp: "Directly observed in physical fossil specimens." },
-                            { q: "2. Some paleontologists speculate that feathers began as a kind of insulation. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Theory", exp: "Uses the hedging verb 'speculate' to present an explanatory hypothesis." },
-                            { q: "3. Researchers suggest that Microraptor gui may have glided from tree to tree. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Theory", exp: "Uses 'suggest' and 'may have' to state a theory." },
-                            { q: "4. Melanosomes are microscopic pigment sacs that give feathers their color. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Fact", exp: "Established biological fact." }
-                          ]
-                        }
-                      ]
-                    };
+                      {
+                        id: "b",
+                        tabLabel: "b. Understanding the reading",
+                        title: "Part 2 · b. Understanding the reading",
+                        min: "15 min",
+                        cards: [
+                          {
+                            id: "c_p2_subheads",
+                            title: "🧭 Predicting & Skimming Subheads",
+                            inst: "Match each subhead from the reading with how feathers serve that function.",
+                            type: "select",
+                            items: [
+                              { q: "1. Subhead 'Insulation' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Trap body heat to keep animals warm", exp: "Insulation keeps body heat in, as seen with down feathers or theropods covering nests." },
+                              { q: "2. Subhead 'Attraction' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Use bright colors or patterns to draw mates", exp: "Attraction involves visual displays and color (such as melanosomes and tail displays) to attract mates." },
+                              { q: "3. Subhead 'Flight' → ___", opts: ["-- Select function --", "Trap body heat to keep animals warm", "Use bright colors or patterns to draw mates", "Shape and arrange feathers for lift and gliding"], ans: "Shape and arrange feathers for lift and gliding", exp: "Flight relates to wing/feather structure, lift, and folding/gliding mechanics." }
+                            ]
+                          },
+                          {
+                            id: "c_p2_comp",
+                            title: "🎯 Understanding the Reading",
+                            inst: "Select the best answer for each comprehension question.",
+                            type: "mcq",
+                            items: [
+                              {
+                                q: "1. What is the main idea of the reading passage?",
+                                opts: [
+                                  "Feathers mainly evolved for warmth rather than flight.",
+                                  "Feathers evolved because they perform several functions, including insulation, attraction, and flight.",
+                                  "Only modern birds have feathers with distinct colors and shapes."
+                                ],
+                                ans: 1,
+                                exp: "The passage explains that feathers evolved for multiple functions—insulation, attraction, and flight."
+                              },
+                              {
+                                q: "2. What did melanosomes in theropod fossils show?",
+                                opts: [
+                                  "Ancient feathers contained pigment sacs that gave them color.",
+                                  "Theropods could fly nonstop across oceans.",
+                                  "Fossil feathers were made of solid metal."
+                                ],
+                                ans: 0,
+                                exp: "Melanosomes are microscopic pigment sacs that give feathers their color."
+                              },
+                              {
+                                q: "3. Why could Anchiornis probably not fly well?",
+                                opts: [
+                                  "Its feathers were symmetrical on both sides rather than asymmetrical for lift.",
+                                  "It had no feathers on its arms or tail.",
+                                  "It lived exclusively underwater."
+                                ],
+                                ans: 0,
+                                exp: "Asymmetrical feathers help generate lift in modern flying birds."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        id: "c",
+                        tabLabel: "c. Reading skill",
+                        title: "Part 2 · c. Reading skill",
+                        min: "10 min",
+                        cards: [
+                          {
+                            id: "c_p2_theory",
+                            title: "🔎 Reading Skill: Theories vs. Facts",
+                            inst: "Decide whether each statement is a Fact or a Theory.",
+                            type: "select",
+                            items: [
+                              { q: "1. Fossils of a 125-million-year-old theropod show a thin layer of filaments on its back. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Fact", exp: "Directly observed in physical fossil specimens." },
+                              { q: "2. Some paleontologists speculate that feathers began as a kind of insulation. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Theory", exp: "Uses the hedging verb 'speculate' to present an explanatory hypothesis." },
+                              { q: "3. Researchers suggest that Microraptor gui may have glided from tree to tree. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Theory", exp: "Uses 'suggest' and 'may have' to state a theory." },
+                              { q: "4. Melanosomes are microscopic pigment sacs that give feathers their color. → ___", opts: ["-- Select --", "Fact", "Theory"], ans: "Fact", exp: "Established biological fact." }
+                            ]
+                          }
+                        ]
+                      }
+                    ];
 
                     const SECTIONS = [
                       {
@@ -1656,14 +1666,13 @@
                         note: "Review 'Animal adaptation': inherited mutations can become normal characteristics of a species, divided into physical adaptations (body traits) and behavioral adaptations (actions/instincts)."
                       },
                       {
-                        id: "part2a",
-                        step: "🃏 Part 2a",
+                        id: "part2",
+                        step: "🃏 Part 2",
                         title: "Flashcards",
                         min: "15 min",
-                        flashcards: VOCAB_CARDS,
-                        subTab2b: PART_2B_SUB,
+                        subTabs: PART2_SUBTABS,
                         cards: [],
-                        note: "Part 2a displays Flashcards by default, with a dedicated sub-tab button to open Part 2b (Reading 1: What Are Feathers For?) inside Part 2a."
+                        note: "Part 2 is organized into three sub-tabs: a. Vocabulary, b. Understanding the reading, and c. Reading skill."
                       },
                       {
                         id: "part3",
@@ -1748,8 +1757,10 @@
                       const list = [];
                       SECTIONS.forEach(sec => {
                         sec.cards.forEach(c => list.push(c));
-                        if (sec.subTab2b && sec.subTab2b.cards) {
-                          sec.subTab2b.cards.forEach(c => list.push(c));
+                        if (sec.subTabs) {
+                          sec.subTabs.forEach(st => {
+                            if (st.cards) st.cards.forEach(c => list.push(c));
+                          });
                         }
                       });
                       return list;
@@ -1782,7 +1793,7 @@
                     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
                     let activeSec = SECTIONS[0].id;
-                    let active2aSubTab = "2a"; // "2a" | "2b"
+                    let activePart2SubTab = "a"; // "a" | "b" | "c"
                     let selectedChip = null;
                     let draggedChipWord = null;
                     let seconds = 0;
@@ -2283,7 +2294,7 @@
                     function saveState() {
                       const state = {
                         activeSec,
-                        active2aSubTab,
+                        activePart2SubTab,
                         seconds,
                         isDarkTheme,
                         isProjectorZoom,
@@ -2328,7 +2339,7 @@
 
                     const saved = loadState();
                     if (saved.activeSec && SECTIONS.some(s => s.id === saved.activeSec)) activeSec = saved.activeSec;
-                    if (saved.active2aSubTab === "2a" || saved.active2aSubTab === "2b") active2aSubTab = saved.active2aSubTab;
+                    if (["a", "b", "c"].includes(saved.activePart2SubTab)) activePart2SubTab = saved.activePart2SubTab;
                     if (typeof saved.seconds === "number") {
                       seconds = saved.seconds;
                       tmEl.textContent = formatTime(seconds);
@@ -2352,8 +2363,8 @@
                     revealAllBtn.addEventListener("click", () => {
                       const secEl = document.getElementById("sec-" + activeSec);
                       if (!secEl) return;
-                      const targetScope = activeSec === "part2a"
-                        ? secEl.querySelector(`.sub-pane[data-subpane="${active2aSubTab}"]`)
+                      const targetScope = activeSec === "part2"
+                        ? secEl.querySelector(`.sub-pane[data-subpane="${activePart2SubTab}"]`)
                         : secEl;
                       if (!targetScope) return;
                       targetScope.querySelectorAll(".card").forEach(cardEl => revealCardAnswers(cardEl));
@@ -2404,7 +2415,7 @@
                       selectedChip = null;
                       draggedChipWord = null;
                       activeSec = SECTIONS[0].id;
-                      active2aSubTab = "2a";
+                      activePart2SubTab = "a";
                       shuffleOrders = buildShuffledOrders();
                       memoryFallback = {};
                       try {
@@ -2534,6 +2545,42 @@
                           vtipEl.style.display = "none";
                         });
                       });
+                    }
+
+                    function buildFlashcardsCard(flashcards) {
+                      const fcCard = document.createElement("div");
+                      fcCard.className = "card";
+                      fcCard.innerHTML = `<h3>🃏 Vocabulary Flashcards (12 Key Words)</h3><p class="inst">Click any card to flip for definition, related terms, and sample sentence. Click 🔊 to hear pronunciation.</p>`;
+                      const grid = document.createElement("div");
+                      grid.className = "fc-grid";
+                      flashcards.forEach(item => {
+                        const fc = document.createElement("div");
+                        fc.className = "fc";
+                        fc.innerHTML = `
+                          <div class="fc-inner">
+                            <div class="fc-front">
+                              <div class="fc-word">${item.w}</div>
+                              <div class="fc-ipa">${item.ipa}</div>
+                              <div class="fc-pos">${item.pos}</div>
+                              <button type="button" class="fc-spk" title="Listen" aria-label="Listen">🔊</button>
+                            </div>
+                            <div class="fc-back">
+                              <div><b>${item.w}</b> (${item.pos})</div>
+                              <div class="fc-syn">Related: ${item.syn}</div>
+                              <div>${item.def}</div>
+                              <div style="margin-top:6px;color:var(--muted);font-style:italic">"${item.ex}"</div>
+                            </div>
+                          </div>
+                        `;
+                        fc.addEventListener("click", () => fc.classList.toggle("flip"));
+                        fc.querySelector(".fc-spk").addEventListener("click", (ev) => {
+                          ev.stopPropagation();
+                          speakWord(item.w);
+                        });
+                        grid.appendChild(fc);
+                      });
+                      fcCard.appendChild(grid);
+                      return fcCard;
                     }
 
                     function buildExerciseCardElement(card, currentSaved, shuffleOrders) {
@@ -2939,18 +2986,16 @@
                         const wrap = document.createElement("div");
                         wrap.className = "wrap-inner";
 
-                        if (sec.subTab2b) {
-                          const sub2b = sec.subTab2b;
-                          const curTimeLabel = active2aSubTab === "2b" ? sub2b.min : sec.min;
-                          const curHeadingText = active2aSubTab === "2b"
-                            ? `${sub2b.title}`
-                            : `${sec.step}: ${sec.title}`;
+                        if (sec.subTabs) {
+                          const subMap = {};
+                          sec.subTabs.forEach(st => { subMap[st.id] = st; });
+                          const activeSubObj = subMap[activePart2SubTab] || sec.subTabs[0];
 
                           const titleRow = document.createElement("div");
                           titleRow.className = "sec-title-row";
                           titleRow.innerHTML = `
-                            <h2 id="part2a-heading">${curHeadingText}</h2>
-                            <span id="part2a-badge" class="badge-time">⏱ ${curTimeLabel}</span>
+                            <h2 id="part2-heading">${activeSubObj.title}</h2>
+                            <span id="part2-badge" class="badge-time">⏱ ${activeSubObj.min}</span>
                           `;
                           wrap.appendChild(titleRow);
 
@@ -2959,95 +3004,51 @@
                           switcher.setAttribute("role", "tablist");
                           switcher.setAttribute("aria-label", "Part 2 sub-sections");
 
-                          const btn2a = document.createElement("button");
-                          btn2a.type = "button";
-                          btn2a.className = "sub-tab-btn" + (active2aSubTab === "2a" ? " active" : "");
-                          btn2a.textContent = "🃏 2a · Flashcards";
+                          const subPanes = {};
+                          const subButtons = {};
 
-                          const btn2b = document.createElement("button");
-                          btn2b.type = "button";
-                          btn2b.className = "sub-tab-btn" + (active2aSubTab === "2b" ? " active" : "");
-                          btn2b.textContent = sub2b.tabLabel;
-
-                          const pane2a = document.createElement("div");
-                          pane2a.className = "sub-pane" + (active2aSubTab === "2a" ? " active" : "");
-                          pane2a.dataset.subpane = "2a";
-
-                          const pane2b = document.createElement("div");
-                          pane2b.className = "sub-pane" + (active2aSubTab === "2b" ? " active" : "");
-                          pane2b.dataset.subpane = "2b";
-
-                          function set2aSubTab(tabKey) {
-                            active2aSubTab = tabKey;
-                            btn2a.classList.toggle("active", tabKey === "2a");
-                            btn2b.classList.toggle("active", tabKey === "2b");
-                            pane2a.classList.toggle("active", tabKey === "2a");
-                            pane2b.classList.toggle("active", tabKey === "2b");
-                            const h2 = titleRow.querySelector("#part2a-heading");
-                            const badge = titleRow.querySelector("#part2a-badge");
-                            if (h2) h2.textContent = tabKey === "2b" ? sub2b.title : `${sec.step}: ${sec.title}`;
-                            if (badge) badge.textContent = `⏱ ${tabKey === "2b" ? sub2b.min : sec.min}`;
+                          function setPart2SubTab(tabKey) {
+                            activePart2SubTab = tabKey;
+                            Object.keys(subButtons).forEach(k => {
+                              subButtons[k].classList.toggle("active", k === tabKey);
+                            });
+                            Object.keys(subPanes).forEach(k => {
+                              subPanes[k].classList.toggle("active", k === tabKey);
+                            });
+                            const chosen = subMap[tabKey] || sec.subTabs[0];
+                            const h2 = titleRow.querySelector("#part2-heading");
+                            const badge = titleRow.querySelector("#part2-badge");
+                            if (h2) h2.textContent = chosen.title;
+                            if (badge) badge.textContent = `⏱ ${chosen.min}`;
                             saveState();
                           }
 
-                          btn2a.addEventListener("click", () => set2aSubTab("2a"));
-                          btn2b.addEventListener("click", () => set2aSubTab("2b"));
+                          sec.subTabs.forEach(st => {
+                            const sBtn = document.createElement("button");
+                            sBtn.type = "button";
+                            sBtn.className = "sub-tab-btn" + (activePart2SubTab === st.id ? " active" : "");
+                            sBtn.textContent = st.tabLabel;
+                            sBtn.addEventListener("click", () => setPart2SubTab(st.id));
+                            subButtons[st.id] = sBtn;
+                            switcher.appendChild(sBtn);
 
-                          switcher.append(btn2a, btn2b);
-                          wrap.appendChild(switcher);
+                            const sPane = document.createElement("div");
+                            sPane.className = "sub-pane" + (activePart2SubTab === st.id ? " active" : "");
+                            sPane.dataset.subpane = st.id;
 
-                          if (sec.flashcards) {
-                            const fcCard = document.createElement("div");
-                            fcCard.className = "card";
-                            fcCard.innerHTML = `<h3>🃏 Vocabulary Flashcards (12 Key Words)</h3><p class="inst">Click any card to flip for definition, related terms, and sample sentence. Click 🔊 to hear pronunciation.</p>`;
-                            const grid = document.createElement("div");
-                            grid.className = "fc-grid";
-                            sec.flashcards.forEach(item => {
-                              const fc = document.createElement("div");
-                              fc.className = "fc";
-                              fc.innerHTML = `
-                                <div class="fc-inner">
-                                  <div class="fc-front">
-                                    <div class="fc-word">${item.w}</div>
-                                    <div class="fc-ipa">${item.ipa}</div>
-                                    <div class="fc-pos">${item.pos}</div>
-                                    <button type="button" class="fc-spk" title="Listen" aria-label="Listen">🔊</button>
-                                  </div>
-                                  <div class="fc-back">
-                                    <div><b>${item.w}</b> (${item.pos})</div>
-                                    <div class="fc-syn">Related: ${item.syn}</div>
-                                    <div>${item.def}</div>
-                                    <div style="margin-top:6px;color:var(--muted);font-style:italic">"${item.ex}"</div>
-                                  </div>
-                                </div>
-                              `;
-                              fc.addEventListener("click", () => fc.classList.toggle("flip"));
-                              fc.querySelector(".fc-spk").addEventListener("click", (ev) => {
-                                ev.stopPropagation();
-                                speakWord(item.w);
-                              });
-                              grid.appendChild(fc);
+                            if (st.flashcards) {
+                              sPane.appendChild(buildFlashcardsCard(st.flashcards));
+                            }
+
+                            (st.cards || []).forEach(card => {
+                              sPane.appendChild(buildExerciseCardElement(card, currentSaved, shuffleOrders));
                             });
-                            fcCard.appendChild(grid);
-                            pane2a.appendChild(fcCard);
-                          }
 
-                          if (sub2b.passage) {
-                            const pCard = document.createElement("div");
-                            pCard.className = "card";
-                            const pBox = document.createElement("div");
-                            pBox.className = "passage-box";
-                            pBox.innerHTML = `<h4>${sub2b.passage.title}</h4>` + sub2b.passage.paragraphs.map(p => `<p>${p}</p>`).join("");
-                            pCard.appendChild(pBox);
-                            bindVocabTooltips(pCard);
-                            pane2b.appendChild(pCard);
-                          }
-
-                          sub2b.cards.forEach((card) => {
-                            pane2b.appendChild(buildExerciseCardElement(card, currentSaved, shuffleOrders));
+                            subPanes[st.id] = sPane;
                           });
 
-                          wrap.append(pane2a, pane2b);
+                          wrap.appendChild(switcher);
+                          sec.subTabs.forEach(st => wrap.appendChild(subPanes[st.id]));
                         } else {
                           wrap.innerHTML = `
                             <div class="sec-title-row">
