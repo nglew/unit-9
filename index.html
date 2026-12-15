@@ -317,7 +317,8 @@
             line-height: 1;
         }
 
-        button {
+        button,
+        .btn-link {
             font-family: Arial, Tahoma, "Segoe UI", sans-serif;
             font-size: 14px;
             font-weight: 700;
@@ -326,16 +327,23 @@
             min-height: 38px;
             cursor: pointer;
             touch-action: manipulation;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             box-shadow: 0 3px 8px rgba(157, 43, 132, 0.12);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, border-color 0.18s, color 0.18s;
         }
 
-            button:active {
+            button:active,
+            .btn-link:active {
                 transform: translateY(-2px);
             }
 
         @media (hover: hover) {
-            button:hover {
+            button:hover,
+            .btn-link:hover {
                 transform: translateY(-5px);
                 background: var(--blue-hover-bg);
                 border-color: var(--blue-hover-border);
@@ -351,7 +359,8 @@
                 box-shadow: 0 6px 12px var(--blue-hover-shadow);
             }
 
-            button:active {
+            button:active,
+            .btn-link:active {
                 transform: translateY(-2px);
             }
         }
@@ -472,6 +481,7 @@
                 border-radius: 10px;
                 display: flex;
                 flex-direction: column;
+                align-items: flex-start;
                 gap: 2px;
                 box-shadow: 0 2px 6px rgba(157, 43, 132, 0.06);
             }
@@ -621,38 +631,214 @@
             color: var(--muted);
         }
 
-        .passage-box {
+        /* Video-inspired horizontal node timeline */
+        .bio-timeline-wrap {
+            margin: 14px 0 18px;
+            padding: 18px 14px 14px;
+            border-radius: 12px;
+            background: var(--pink-soft);
+            border: 1.5px solid var(--pink-border);
+            overflow-x: auto;
+        }
+
+        .bio-timeline-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(150px, 1fr));
+            gap: 8px;
+            min-width: 600px;
+        }
+
+        .bio-timeline-line {
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: var(--pink-border);
+            z-index: 0;
+        }
+
+        .bio-node-btn {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 4px 8px;
+            min-height: auto;
+            color: var(--text);
+            border-radius: 10px;
+        }
+
+        @media (hover: hover) {
+            .bio-node-btn:hover {
+                transform: translateY(-3px);
+                background: var(--blue-hover-bg);
+                border-color: transparent;
+                color: var(--blue-hover-text);
+                box-shadow: none;
+            }
+        }
+
+        .bio-node-top {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--pink-deep);
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .bio-node-btn.active .bio-node-top {
+            color: #d97706;
+        }
+
+        body.dark-theme .bio-node-btn.active .bio-node-top {
+            color: #fbbf24;
+        }
+
+        .bio-node-ring {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            margin-bottom: 8px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .bio-node-btn.active .bio-node-ring {
+            border-color: #d97706;
+            transform: scale(1.08);
+        }
+
+        body.dark-theme .bio-node-btn.active .bio-node-ring {
+            border-color: #fbbf24;
+        }
+
+        .bio-node-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            background: var(--pink-deep);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .bio-node-btn.active .bio-node-dot {
+            background: #d97706;
+            transform: scale(1.15);
+        }
+
+        body.dark-theme .bio-node-btn.active .bio-node-dot {
+            background: #fbbf24;
+        }
+
+        .bio-node-sub {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.3;
+            max-width: 155px;
+        }
+
+        .bio-detail-card {
             padding: 16px 18px;
+            border-radius: 12px;
+            background: var(--surface-elevated);
+            border: 1.5px solid var(--pink-border);
+            border-left: 5px solid #d97706;
+            margin-bottom: 18px;
+        }
+
+        .bio-detail-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .bio-detail-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .bio-detail-en {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--pink-deep);
+            background: var(--pink-tint);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .bio-detail-list {
+            margin: 8px 0 0;
+            padding-left: 20px;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+            .bio-detail-list li {
+                margin: 5px 0;
+            }
+
+        .video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid var(--pink-border);
+            background: #120c14;
+            margin: 12px 0;
+        }
+
+            .video-frame-wrap iframe {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        .video-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--pink-soft);
+            border: 1.5px dashed var(--pink-border);
+            margin-top: 10px;
+            font-size: 13.5px;
+            color: var(--subtext);
+        }
+
+        .multi-q-item {
+            padding: 14px 16px;
             border-radius: 12px;
             background: var(--pink-soft);
             border: 1.5px dashed var(--pink-border);
             margin-bottom: 14px;
-            line-height: 1.78;
         }
 
-            .passage-box h4 {
-                margin: 0 0 8px;
-                color: var(--pink-deep);
-                font-size: 16.5px;
-            }
-
-            .passage-box p {
-                margin: 8px 0;
-            }
-
-        .v-hl {
-            border-bottom: 2px dashed var(--pink-deep);
-            color: var(--pink-deep);
+        .multi-q-label {
             font-weight: 700;
-            cursor: help;
-            padding: 0 2px;
-            border-radius: 4px;
-            transition: background 0.16s ease;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 15.5px;
         }
-
-            .v-hl:hover {
-                background: var(--pink-main);
-            }
 
         .fc-grid {
             display: grid;
@@ -783,30 +969,10 @@
                 font-weight: 700;
             }
 
-        .lab-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin: 12px 0;
-        }
-
-        .lab-field {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--subtext);
-        }
-
-        .lab-out {
-            padding: 14px 16px;
-            border-radius: 10px;
-            background: var(--pink-soft);
-            border: 1.5px dashed var(--pink-deep);
-            font-size: 15.5px;
-            margin-top: 10px;
-        }
+            .ext-table tr.active-row td {
+                background: var(--pink-tint);
+                border-color: var(--pink-deep);
+            }
 
         ol.items {
             padding-left: 22px;
@@ -1154,7 +1320,7 @@
 
         textarea {
             width: 100%;
-            min-height: 108px;
+            min-height: 92px;
             border-radius: 10px;
             padding: 12px 14px;
             resize: vertical;
@@ -1339,22 +1505,6 @@
                 transform: translateY(0);
             }
 
-        .vtip-float {
-            position: fixed;
-            z-index: 95;
-            background: var(--card);
-            color: var(--text);
-            border: 1.5px dashed var(--pink-deep);
-            padding: 8px 12px;
-            border-radius: 10px;
-            max-width: 280px;
-            font-size: 13.5px;
-            font-weight: 700;
-            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
-            display: none;
-            pointer-events: none;
-        }
-
         @media (prefers-reduced-motion: reduce) {
             #meteor-canvas,
             #ice-trail-canvas,
@@ -1415,7 +1565,6 @@
     <canvas id="meteor-canvas" aria-hidden="true"></canvas>
     <canvas id="ice-trail-canvas" aria-hidden="true"></canvas>
     <div id="cute-sparkle-layer" aria-hidden="true"></div>
-    <div id="vtip" class="vtip-float"></div>
 
     <header>
         <div class="wrap-inner header-flex">
@@ -1506,12 +1655,55 @@
     <div id="toast" class="toast-notice" role="status" aria-live="polite"></div>
 
     <script>
-                    const STORAGE_KEY = "pathways2_unit9_en_aligned_v8";
+                    const STORAGE_KEY = "pathways2_unit9_en_aligned_v11";
                     const TEACHER_PIN = "1234";
                     let memoryFallback = {};
 
                     const MOON_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z"/></svg>`;
                     const SUN_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2.5 12H5M19 12h2.5M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+
+                    const BIOMIMICRY_ITEMS = [
+                      {
+                        id: "kingfisher",
+                        viName: "Chim bói cá",
+                        enName: "Kingfisher",
+                        subLabel: "Mỏ thuôn nhọn",
+                        form: "Streamlined, narrow, wedge-shaped beak (Mỏ thuôn dài, nhọn và vát đều).",
+                        naturalFunction: "Slices cleanly into water from air with minimal splash, spray, or water turbulence when diving for fish.",
+                        tableForm: "<b>Kingfisher</b> — Streamlined beak",
+                        tableFunction: "Slices into water with minimal splash or turbulence."
+                      },
+                      {
+                        id: "feathers_wings",
+                        viName: "Lông và cánh chim",
+                        enName: "Bird Feathers & Wings",
+                        subLabel: "Cánh & lông bất đối xứng",
+                        form: "Lightweight asymmetrical feathers and curved wing airfoil structures (Lông vũ và cánh có cấu trúc bất đối xứng nhẹ).",
+                        naturalFunction: "Generates aerodynamic lift, adjusts smoothly under changing airflow, and supports gliding or flight.",
+                        tableForm: "<b>Bird Feathers &amp; Wings</b> — Lightweight asymmetrical structure",
+                        tableFunction: "Adjusts smoothly under airflow to generate lift and flight efficiency."
+                      },
+                      {
+                        id: "shark_skin",
+                        viName: "Da cá mập",
+                        enName: "Shark Skin",
+                        subLabel: "Vảy răng nhỏ li ti",
+                        form: "Microscopic tooth-like riblets (dermal denticles) covering the skin surface (Lớp vảy nhỏ li ti dạng rãnh răng cưa).",
+                        naturalFunction: "Channels water flow smoothly along the body to reduce drag and resists bacterial or algae buildup.",
+                        tableForm: "<b>Shark Skin</b> — Tiny tooth-like riblets",
+                        tableFunction: "Channels water flow to cut drag and resists bacterial buildup."
+                      },
+                      {
+                        id: "burdock_burrs",
+                        viName: "Gai của cây ngưu bàng",
+                        enName: "Burdock Burrs",
+                        subLabel: "Móc gai bám lông",
+                        form: "Curved, hook-tipped spines on seed burrs (Các đầu gai cong dạng móc nhỏ trên quả/gai).",
+                        naturalFunction: "Hooks onto passing animal fur or clothing easily to carry seeds far away for dispersal.",
+                        tableForm: "<b>Burdock Burrs</b> — Tiny curved hooks",
+                        tableFunction: "Clings to animal fur to spread seeds across distances."
+                      }
+                    ];
 
                     const VOCAB_CARDS = [
                       { w: "evolve", ipa: "/ɪˈvɑːlv/", pos: "v.", def: "to develop gradually, often into a better or more advanced state", syn: "develop, adapt over time", ex: "Over millions of years, certain reptiles evolved feather-like structures." },
@@ -1632,6 +1824,109 @@
                       }
                     ];
 
+                    const PART3_SUBTABS = [
+                      {
+                        id: "a",
+                        tabLabel: "a. before viewing",
+                        title: "Part 3 · a. Before Viewing",
+                        min: "8 min",
+                        cards: [
+                          {
+                            id: "c_p3_vocab",
+                            title: "🔤 Exercise A · Vocabulary in Context",
+                            inst: "Type the correct word (escape / launch / prey) you will hear in the video for each definition.",
+                            type: "fill",
+                            items: [
+                              { q: "1. (v.) To succeed in getting away from something or someone: ___", ans: ["escape"], exp: "escape (v.): to get away safely from danger." },
+                              { q: "2. (v.) To send something into the air: ___", ans: ["launch"], exp: "launch (v.): to propel or leap into the air." },
+                              { q: "3. (n.) An animal that is hunted by other animals for food: ___", ans: ["prey"], exp: "prey (n.): an animal hunted by predators." }
+                            ]
+                          },
+                          {
+                            id: "c_p3_predict",
+                            title: "🧠 Exercise B · Using Prior Knowledge & Predicting",
+                            inst: "Answer the pre-viewing questions about wingless gliding animals before watching the video.",
+                            type: "select",
+                            items: [
+                              {
+                                q: "1. How do animals without wings (such as flying squirrels, Draco lizards, or tree snakes) travel through the air? → ___",
+                                opts: [
+                                  "-- Select explanation --",
+                                  "They flatten their bodies or stretch flaps of skin to glide from high places",
+                                  "They flap their front legs rapidly like modern birds",
+                                  "They fill their lungs with helium to float upward"
+                                ],
+                                ans: "They flatten their bodies or stretch flaps of skin to glide from high places",
+                                exp: "Wingless gliders increase surface area by stretching skin flaps or flattening their bodies."
+                              },
+                              {
+                                q: "2. Why is gliding an important advantage for forest reptiles? → ___",
+                                opts: [
+                                  "-- Select advantage --",
+                                  "It helps them escape predators and move between trees without descending to the ground",
+                                  "It allows them to stay airborne permanently without landing",
+                                  "It keeps them warm during winter hibernation"
+                                ],
+                                ans: "It helps them escape predators and move between trees without descending to the ground",
+                                exp: "Gliding saves energy and helps reptiles avoid ground predators while hunting or escaping."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        id: "b",
+                        tabLabel: "b. while viewing",
+                        title: "Part 3 · b. While Viewing",
+                        min: "10 min",
+                        video: {
+                          title: "🎬 Video: Flying Reptiles (Pathways 2 · Unit 9)",
+                          embedUrl: "https://www.youtube.com/embed/nj_CwjWAiGs",
+                          watchUrl: "https://www.youtube.com/watch?v=nj_CwjWAiGs"
+                        },
+                        cards: [
+                          {
+                            id: "c_p3_while",
+                            title: "📺 While Viewing: True or False",
+                            inst: "Watch the video and select True or False for each statement about the paradise tree snake and Draco lizard.",
+                            type: "select",
+                            items: [
+                              { q: "1. The paradise tree snake hangs from a tree in a 'J' shape before taking off. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "The snake forms a J-shape before launching into mid-air." },
+                              { q: "2. The snake flattens its body to about twice its normal width to glide. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "Flattening its body creates a wider gliding surface." },
+                              { q: "3. The snake cannot steer or turn while gliding through the air. → ___", opts: ["-- Select --", "True", "False"], ans: "False", exp: "It moves its body in mid-air to steer and turn." },
+                              { q: "4. The paradise tree snake is prey for the Draco lizard. → ___", opts: ["-- Select --", "True", "False"], ans: "False", exp: "The snake hunts the Draco lizard; the lizard glides to escape." },
+                              { q: "5. A Draco lizard can glide between trees up to 100 meters apart. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "Draco lizards can cover distances up to 100 meters in a glide." }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        id: "c",
+                        tabLabel: "c. after viewing",
+                        title: "Part 3 · c. After Viewing",
+                        min: "7 min",
+                        cards: [
+                          {
+                            id: "c_p3_after",
+                            title: "💡 After Viewing: Comprehension & Critical Thinking",
+                            inst: "Write your answers in the two separate boxes below.",
+                            type: "multi_essay",
+                            questions: [
+                              {
+                                label: "1. How far can the tree snake and Draco lizard travel through the air?",
+                                placeholder: "Write your answer for Question 1 here..."
+                              },
+                              {
+                                label: "2. What shape does the snake use to take off and to steer, and what does '...the snake doesn't seem put off by this display' mean?",
+                                placeholder: "Write your answer for Question 2 here..."
+                              }
+                            ],
+                            sample: "Sample response: 1. Draco lizards can glide up to about 100 meters (and tree snakes can also glide long distances between trees). 2. The snake forms a J-shape to launch and waves its flattened body in an S-shape to steer; 'not put off' means not discouraged or deterred by the lizard's display."
+                          }
+                        ]
+                      }
+                    ];
+
                     const SECTIONS = [
                       {
                         id: "part1",
@@ -1679,77 +1974,18 @@
                         step: "🎬 Part 3",
                         title: "Video: Flying Reptiles",
                         min: "25 min",
-                        passage: {
-                          title: "🦎 Before Viewing: Gliding Animals",
-                          paragraphs: [
-                            "Several animals without wings travel through the air by gliding. <b>Flying squirrels</b> stretch a flap of skin between their front and back paws like a parachute and use their tails to steer. <b>Flying fish</b> beat their tails rapidly to <span class='v-hl' data-tip='launch (v.): send something into the air'>launch</span> out of the water and spread wide fins to <span class='v-hl' data-tip='escape (v.): get away from something or someone'>escape</span> predators.",
-                            "In rainforests, gliding is also seen in the <b>Draco lizard</b> and the <b>paradise tree snake</b>, which hunts <span class='v-hl' data-tip='prey (n.): an animal hunted for food'>prey</span> among the trees."
-                          ]
-                        },
-                        cards: [
-                          {
-                            id: "c_p3_vocab",
-                            title: "🔤 3.1 Before Viewing: Vocabulary in Context",
-                            inst: "Type the correct word (escape / launch / prey) for each definition.",
-                            type: "fill",
-                            items: [
-                              { q: "1. (v.) To succeed in getting away from something or someone: ___", ans: ["escape"], exp: "escape (v.): to get away safely from danger." },
-                              { q: "2. (v.) To send something into the air: ___", ans: ["launch"], exp: "launch (v.): to propel or leap into the air." },
-                              { q: "3. (n.) An animal that is hunted by other animals for food: ___", ans: ["prey"], exp: "prey (n.): an animal hunted by predators." }
-                            ]
-                          },
-                          {
-                            id: "c_p3_while",
-                            title: "📺 3.2 While Viewing: True or False",
-                            inst: "Select True or False for each statement about the paradise tree snake and Draco lizard.",
-                            type: "select",
-                            items: [
-                              { q: "1. The paradise tree snake hangs from a tree in a 'J' shape before taking off. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "The snake forms a J-shape before launching into mid-air." },
-                              { q: "2. The snake flattens its body to about twice its normal width to glide. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "Flattening its body creates a wider gliding surface." },
-                              { q: "3. The snake cannot steer or turn while gliding through the air. → ___", opts: ["-- Select --", "True", "False"], ans: "False", exp: "It moves its body in mid-air to steer and turn." },
-                              { q: "4. The paradise tree snake is prey for the Draco lizard. → ___", opts: ["-- Select --", "True", "False"], ans: "False", exp: "The snake hunts the Draco lizard; the lizard glides to escape." },
-                              { q: "5. A Draco lizard can glide between trees up to 100 meters apart. → ___", opts: ["-- Select --", "True", "False"], ans: "True", exp: "Draco lizards can cover distances up to 100 meters in a glide." }
-                            ]
-                          },
-                          {
-                            id: "c_p3_after",
-                            title: "💡 3.3 After Viewing: Comprehension & Critical Thinking",
-                            inst: "Answer the post-viewing questions below.",
-                            type: "essay",
-                            placeholder: "1. How far can the tree snake and Draco lizard travel through the air?\n2. What shape does the snake use to take off and to steer, and what does '...the snake doesn't seem put off by this display' mean?",
-                            sample: "Sample response: 1. Draco lizards can glide up to about 100 meters. 2. The snake forms a J-shape to launch and waves its flattened body to steer; 'not put off' means not discouraged or deterred by the lizard's display."
-                          }
-                        ],
-                        note: "Check students' grasp of 'put off' (discouraged/deterred) and how body shape (J-shape launch, flattened body, gliding distance) supports the unit theme of form and function."
+                        subTabs: PART3_SUBTABS,
+                        cards: [],
+                        note: "Part 3 is organized into a. before viewing (Exercises A & B), b. while viewing (YouTube video + True/False), and c. after viewing (2 separate response boxes)."
                       },
                       {
                         id: "part4",
                         step: "🔬 Part 4",
                         title: "Extension: Biomimicry",
-                        min: "20 min",
+                        min: "10 min",
                         biomimicry: true,
-                        cards: [
-                          {
-                            id: "c_p4_check",
-                            title: "⚙️ 4.1 Extension Check: Nature-Inspired Designs",
-                            inst: "Match each natural form/adaptation with the human technology it inspired.",
-                            type: "select",
-                            items: [
-                              { q: "1. Streamlined kingfisher beak that dives with minimal splash → ___", opts: ["-- Select invention --", "Shinkansen bullet train nose", "Velcro hook-and-loop fastener", "Passive cooling building"], ans: "Shinkansen bullet train nose", exp: "Inspired by the kingfisher beak to reduce tunnel-boom noise and drag." },
-                              { q: "2. Tiny hooks on burdock seeds that catch onto fur → ___", opts: ["-- Select invention --", "Shinkansen bullet train nose", "Velcro hook-and-loop fastener", "Passive cooling building"], ans: "Velcro hook-and-loop fastener", exp: "Inspired by burdock burrs hooking onto fur." },
-                              { q: "3. Self-ventilating shafts in African termite mounds → ___", opts: ["-- Select invention --", "Shinkansen bullet train nose", "Velcro hook-and-loop fastener", "Passive cooling building"], ans: "Passive cooling building", exp: "Inspired by natural airflow channels in termite mounds." }
-                            ]
-                          },
-                          {
-                            id: "c_p4_project",
-                            title: "🚀 4.2 Mini Biomimicry Pitch",
-                            inst: "Draft a brief idea connecting an organism's form and function to a human design.",
-                            type: "essay",
-                            placeholder: "- Organism & natural adaptation (form & function): ...\n- Human problem & proposed design: ...",
-                            sample: "Sample pitch: Use shark-skin riblet patterns or lotus-leaf textures to reduce drag and water/dirt buildup on surfaces."
-                          }
-                        ],
-                        note: "Connects natural adaptations (form and function) to human engineering designs in biomimicry."
+                        cards: [],
+                        note: "Interactive timeline and 2-column table (Organism & Natural Function) connecting natural form and function."
                       }
                     ];
 
@@ -1784,7 +2020,6 @@
                     const cancelResetBtn = document.getElementById("cancel-reset-btn");
                     const confirmResetBtn = document.getElementById("confirm-reset-btn");
                     const toastEl = document.getElementById("toast");
-                    const vtipEl = document.getElementById("vtip");
                     const sparkleLayer = document.getElementById("cute-sparkle-layer");
                     const meteorCanvas = document.getElementById("meteor-canvas");
                     const meteorCtx = meteorCanvas ? meteorCanvas.getContext("2d") : null;
@@ -1793,7 +2028,11 @@
                     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
                     let activeSec = SECTIONS[0].id;
-                    let activePart2SubTab = "a"; // "a" | "b" | "c"
+                    let activeSubTabsBySec = {
+                      part2: "a",
+                      part3: "a"
+                    };
+                    let activeBioIndex = 0;
                     let selectedChip = null;
                     let draggedChipWord = null;
                     let seconds = 0;
@@ -2294,7 +2533,8 @@
                     function saveState() {
                       const state = {
                         activeSec,
-                        activePart2SubTab,
+                        activeSubTabsBySec,
+                        activeBioIndex,
                         seconds,
                         isDarkTheme,
                         isProjectorZoom,
@@ -2320,8 +2560,12 @@
                         const slotVals = [...cardEl.querySelectorAll(".slot")].map(s => s.dataset.val || "");
                         if (slotVals.length) cState.slots = slotVals;
 
-                        const ta = cardEl.querySelector("textarea");
-                        if (ta) cState.essay = ta.value;
+                        const tas = [...cardEl.querySelectorAll("textarea")];
+                        if (tas.length === 1) {
+                          cState.essay = tas[0].value;
+                        } else if (tas.length > 1) {
+                          cState.multiEssay = tas.map(t => t.value);
+                        }
 
                         state.cards[cid] = cState;
                       });
@@ -2339,7 +2583,12 @@
 
                     const saved = loadState();
                     if (saved.activeSec && SECTIONS.some(s => s.id === saved.activeSec)) activeSec = saved.activeSec;
-                    if (["a", "b", "c"].includes(saved.activePart2SubTab)) activePart2SubTab = saved.activePart2SubTab;
+                    if (saved.activeSubTabsBySec && typeof saved.activeSubTabsBySec === "object") {
+                      activeSubTabsBySec = { ...activeSubTabsBySec, ...saved.activeSubTabsBySec };
+                    }
+                    if (typeof saved.activeBioIndex === "number" && saved.activeBioIndex >= 0 && saved.activeBioIndex < BIOMIMICRY_ITEMS.length) {
+                      activeBioIndex = saved.activeBioIndex;
+                    }
                     if (typeof saved.seconds === "number") {
                       seconds = saved.seconds;
                       tmEl.textContent = formatTime(seconds);
@@ -2363,10 +2612,10 @@
                     revealAllBtn.addEventListener("click", () => {
                       const secEl = document.getElementById("sec-" + activeSec);
                       if (!secEl) return;
-                      const targetScope = activeSec === "part2"
-                        ? secEl.querySelector(`.sub-pane[data-subpane="${activePart2SubTab}"]`)
+                      const subKey = activeSubTabsBySec[activeSec];
+                      const targetScope = subKey
+                        ? (secEl.querySelector(`.sub-pane[data-subpane="${subKey}"]`) || secEl)
                         : secEl;
-                      if (!targetScope) return;
                       targetScope.querySelectorAll(".card").forEach(cardEl => revealCardAnswers(cardEl));
                       showToast("✅ Revealed answers for this view.");
                     });
@@ -2412,10 +2661,11 @@
 
                       seconds = 0;
                       tmEl.textContent = "00:00";
+                      activeBioIndex = 0;
                       selectedChip = null;
                       draggedChipWord = null;
                       activeSec = SECTIONS[0].id;
-                      activePart2SubTab = "a";
+                      activeSubTabsBySec = { part2: "a", part3: "a" };
                       shuffleOrders = buildShuffledOrders();
                       memoryFallback = {};
                       try {
@@ -2533,18 +2783,27 @@
                       return box;
                     }
 
-                    function bindVocabTooltips(rootEl) {
-                      rootEl.querySelectorAll(".v-hl").forEach(el => {
-                        el.addEventListener("mouseenter", (e) => {
-                          vtipEl.textContent = el.dataset.tip || "";
-                          vtipEl.style.display = "block";
-                          vtipEl.style.left = Math.min(window.innerWidth - 295, e.clientX + 12) + "px";
-                          vtipEl.style.top = (e.clientY + 14) + "px";
-                        });
-                        el.addEventListener("mouseleave", () => {
-                          vtipEl.style.display = "none";
-                        });
-                      });
+                    function buildVideoCard(videoCfg) {
+                      const vCard = document.createElement("div");
+                      vCard.className = "card";
+                      vCard.innerHTML = `
+                        <h3>${videoCfg.title}</h3>
+                        <p class="inst">Watch the embedded video below or open it directly on YouTube.</p>
+                        <div class="video-frame-wrap">
+                          <iframe
+                            src="${videoCfg.embedUrl}"
+                            title="${videoCfg.title}"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                          </iframe>
+                        </div>
+                        <div class="video-bar">
+                          <span>📺 Having trouble playing inside the page? Open the video on YouTube:</span>
+                          <a class="btn-link btn-pri btn-mini" href="${videoCfg.watchUrl}" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+                        </div>
+                      `;
+                      return vCard;
                     }
 
                     function buildFlashcardsCard(flashcards) {
@@ -2625,6 +2884,55 @@
                           chipWrap.appendChild(sp);
                         });
                         cEl.appendChild(chipWrap);
+                      }
+
+                      if (card.type === "multi_essay") {
+                        const savedArr = Array.isArray(cSaved.multiEssay) ? cSaved.multiEssay : [];
+                        const tas = [];
+
+                        card.questions.forEach((qObj, qIdx) => {
+                          const box = document.createElement("div");
+                          box.className = "multi-q-item";
+
+                          const qLabel = document.createElement("div");
+                          qLabel.className = "multi-q-label";
+                          qLabel.textContent = qObj.label;
+
+                          const ta = document.createElement("textarea");
+                          ta.placeholder = qObj.placeholder || "Write your answer here...";
+                          ta.value = savedArr[qIdx] || "";
+                          ta.addEventListener("input", saveState);
+                          tas.push(ta);
+
+                          box.append(qLabel, ta);
+                          cEl.appendChild(box);
+                        });
+
+                        if (card.sample) {
+                          const smp = document.createElement("div");
+                          smp.className = "ee tchr";
+                          smp.textContent = "💡 " + card.sample;
+                          cEl.appendChild(smp);
+                        }
+
+                        const row = document.createElement("div");
+                        row.className = "row";
+                        const btnGroup = document.createElement("div");
+                        btnGroup.className = "btn-group";
+
+                        const btnResetCard = document.createElement("button");
+                        btnResetCard.type = "button";
+                        btnResetCard.className = "btn-sys btn-mini";
+                        btnResetCard.textContent = "🧹 Clear";
+                        btnResetCard.addEventListener("click", () => {
+                          tas.forEach(t => { t.value = ""; });
+                          saveState();
+                        });
+                        btnGroup.appendChild(btnResetCard);
+
+                        row.appendChild(btnGroup);
+                        cEl.appendChild(row);
+                        return cEl;
                       }
 
                       if (card.type === "essay") {
@@ -2855,110 +3163,93 @@
                       const card = document.createElement("div");
                       card.className = "card";
                       card.innerHTML = `
-                        <h3>🧬 Biomimicry: Form and Function in Design</h3>
-                        <p class="inst">Compare how natural structures and functions inspire real-world engineering solutions.</p>
-                        <table class="ext-table">
-                          <thead>
-                            <tr>
-                              <th>Organism (Form)</th>
-                              <th>Natural Function</th>
-                              <th>Human Innovation</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td><b>Kingfisher</b></td>
-                              <td>Streamlined beak slices into water with minimal splash or turbulence.</td>
-                              <td><b>Shinkansen Bullet Train Nose:</b> Reduces tunnel-boom noise and air resistance.</td>
-                            </tr>
-                            <tr>
-                              <td><b>Bird Feathers &amp; Wings</b></td>
-                              <td>Lightweight asymmetrical structure that adjusts smoothly under airflow.</td>
-                              <td><b>Aircraft Winglets &amp; Airfoils:</b> Lowers drag and improves flight efficiency.</td>
-                            </tr>
-                            <tr>
-                              <td><b>Shark Skin</b></td>
-                              <td>Tiny tooth-like riblets channel water flow and resist bacterial buildup.</td>
-                              <td><b>Swimsuits &amp; Antimicrobial Coatings:</b> Cuts drag and slows fouling.</td>
-                            </tr>
-                            <tr>
-                              <td><b>Burdock Burrs</b></td>
-                              <td>Tiny hooks cling to animal fur to spread seeds.</td>
-                              <td><b>Velcro Fasteners:</b> Hook-and-loop fastening in everyday gear.</td>
-                            </tr>
-                          </tbody>
-                        </table>
+                        <h3>🧬 Biomimicry: Form and Function Timeline</h3>
+                        <p class="inst">Click an organism on the timeline to inspect its form and natural function.</p>
                       `;
 
-                      const labBox = document.createElement("div");
-                      labBox.className = "passage-box";
-                      labBox.innerHTML = `<h4>🧪 Interactive Biomimicry Design Lab</h4><p class="inst" style="margin-bottom:10px">Pair an engineering need, a natural model, and a design principle:</p>`;
+                      const tlWrap = document.createElement("div");
+                      tlWrap.className = "bio-timeline-wrap";
 
-                      const grid = document.createElement("div");
-                      grid.className = "lab-grid";
+                      const tlTrack = document.createElement("div");
+                      tlTrack.className = "bio-timeline-track";
+                      tlTrack.innerHTML = `<div class="bio-timeline-line" aria-hidden="true"></div>`;
 
-                      const stateLab = {
-                        prob: "reducing noise and drag on high-speed trains",
-                        org: "a streamlined kingfisher beak diving into water",
-                        prin: "aerodynamic shaping to smooth pressure changes"
-                      };
+                      const detailCard = document.createElement("div");
+                      detailCard.className = "bio-detail-card";
 
-                      const outDiv = document.createElement("div");
-                      outDiv.className = "lab-out";
+                      const tableEl = document.createElement("table");
+                      tableEl.className = "ext-table";
+                      tableEl.innerHTML = `
+                        <thead>
+                          <tr>
+                            <th>Organism (Form)</th>
+                            <th>Natural Function</th>
+                          </tr>
+                        </thead>
+                        <tbody></tbody>
+                      `;
+                      const tbody = tableEl.querySelector("tbody");
 
-                      function refreshLab() {
-                        outDiv.innerHTML = `✨ <b>Biomimicry Concept:</b> To address <u>${stateLab.prob}</u>, the design team models <u>${stateLab.org}</u>, applying <u>${stateLab.prin}</u>.`;
+                      const nodeBtns = [];
+                      const tableRows = [];
+
+                      function selectBioItem(idx) {
+                        activeBioIndex = idx;
+                        const item = BIOMIMICRY_ITEMS[idx];
+
+                        nodeBtns.forEach((btn, i) => {
+                          const isAct = i === idx;
+                          btn.classList.toggle("active", isAct);
+                          btn.setAttribute("aria-selected", String(isAct));
+                        });
+
+                        tableRows.forEach((tr, i) => {
+                          tr.classList.toggle("active-row", i === idx);
+                        });
+
+                        detailCard.innerHTML = `
+                          <div class="bio-detail-head">
+                            <h4 class="bio-detail-title">${item.viName}</h4>
+                            <span class="bio-detail-en">${item.enName}</span>
+                          </div>
+                          <ul class="bio-detail-list">
+                            <li><b>Form (Hình thái):</b> ${item.form}</li>
+                            <li><b>Natural Function (Chức năng tự nhiên):</b> ${item.naturalFunction}</li>
+                          </ul>
+                        `;
+
+                        saveState();
                       }
 
-                      const f1 = document.createElement("div");
-                      f1.className = "lab-field";
-                      f1.innerHTML = `<span>1. Engineering challenge:</span>`;
-                      f1.appendChild(createDashedDropmenu(
-                        stateLab.prob,
-                        [
-                          "reducing noise and drag on high-speed trains",
-                          "creating reversible grip without chemical glue",
-                          "cooling buildings passively with natural airflow"
-                        ],
-                        "",
-                        stateLab.prob,
-                        (v) => { stateLab.prob = v; refreshLab(); }
-                      ));
+                      BIOMIMICRY_ITEMS.forEach((item, idx) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "bio-node-btn" + (idx === activeBioIndex ? " active" : "");
+                        btn.setAttribute("role", "tab");
+                        btn.setAttribute("aria-selected", String(idx === activeBioIndex));
+                        btn.innerHTML = `
+                          <span class="bio-node-top">${item.viName}</span>
+                          <span class="bio-node-ring" aria-hidden="true"><span class="bio-node-dot"></span></span>
+                          <span class="bio-node-sub">${item.subLabel}</span>
+                        `;
+                        btn.addEventListener("click", () => selectBioItem(idx));
+                        tlTrack.appendChild(btn);
+                        nodeBtns.push(btn);
 
-                      const f2 = document.createElement("div");
-                      f2.className = "lab-field";
-                      f2.innerHTML = `<span>2. Natural inspiration:</span>`;
-                      f2.appendChild(createDashedDropmenu(
-                        stateLab.org,
-                        [
-                          "a streamlined kingfisher beak diving into water",
-                          "gecko toe pads covered in microscopic setae",
-                          "ventilated air shafts inside termite mounds"
-                        ],
-                        "",
-                        stateLab.org,
-                        (v) => { stateLab.org = v; refreshLab(); }
-                      ));
+                        const tr = document.createElement("tr");
+                        tr.style.cursor = "pointer";
+                        tr.innerHTML = `
+                          <td>${item.tableForm}</td>
+                          <td>${item.tableFunction}</td>
+                        `;
+                        tr.addEventListener("click", () => selectBioItem(idx));
+                        tbody.appendChild(tr);
+                        tableRows.push(tr);
+                      });
 
-                      const f3 = document.createElement("div");
-                      f3.className = "lab-field";
-                      f3.innerHTML = `<span>3. Design principle:</span>`;
-                      f3.appendChild(createDashedDropmenu(
-                        stateLab.prin,
-                        [
-                          "aerodynamic shaping to smooth pressure changes",
-                          "micro-scale surface contact and van der Waals forces",
-                          "passive convection and thermal airflow balance"
-                        ],
-                        "",
-                        stateLab.prin,
-                        (v) => { stateLab.prin = v; refreshLab(); }
-                      ));
-
-                      grid.append(f1, f2, f3);
-                      labBox.append(grid, outDiv);
-                      card.appendChild(labBox);
-                      refreshLab();
+                      tlWrap.appendChild(tlTrack);
+                      card.append(tlWrap, detailCard, tableEl);
+                      selectBioItem(activeBioIndex);
                       return card;
                     }
 
@@ -2989,26 +3280,30 @@
                         if (sec.subTabs) {
                           const subMap = {};
                           sec.subTabs.forEach(st => { subMap[st.id] = st; });
-                          const activeSubObj = subMap[activePart2SubTab] || sec.subTabs[0];
+                          const currentSubId = subMap[activeSubTabsBySec[sec.id]] ? activeSubTabsBySec[sec.id] : sec.subTabs[0].id;
+                          activeSubTabsBySec[sec.id] = currentSubId;
+                          const activeSubObj = subMap[currentSubId];
 
                           const titleRow = document.createElement("div");
                           titleRow.className = "sec-title-row";
-                          titleRow.innerHTML = `
-                            <h2 id="part2-heading">${activeSubObj.title}</h2>
-                            <span id="part2-badge" class="badge-time">⏱ ${activeSubObj.min}</span>
-                          `;
+                          const h2El = document.createElement("h2");
+                          h2El.textContent = activeSubObj.title;
+                          const badgeEl = document.createElement("span");
+                          badgeEl.className = "badge-time";
+                          badgeEl.textContent = `⏱ ${activeSubObj.min}`;
+                          titleRow.append(h2El, badgeEl);
                           wrap.appendChild(titleRow);
 
                           const switcher = document.createElement("div");
                           switcher.className = "sub-switcher";
                           switcher.setAttribute("role", "tablist");
-                          switcher.setAttribute("aria-label", "Part 2 sub-sections");
+                          switcher.setAttribute("aria-label", `${sec.step} sub-sections`);
 
                           const subPanes = {};
                           const subButtons = {};
 
-                          function setPart2SubTab(tabKey) {
-                            activePart2SubTab = tabKey;
+                          function setSectionSubTab(tabKey) {
+                            activeSubTabsBySec[sec.id] = tabKey;
                             Object.keys(subButtons).forEach(k => {
                               subButtons[k].classList.toggle("active", k === tabKey);
                             });
@@ -3016,25 +3311,27 @@
                               subPanes[k].classList.toggle("active", k === tabKey);
                             });
                             const chosen = subMap[tabKey] || sec.subTabs[0];
-                            const h2 = titleRow.querySelector("#part2-heading");
-                            const badge = titleRow.querySelector("#part2-badge");
-                            if (h2) h2.textContent = chosen.title;
-                            if (badge) badge.textContent = `⏱ ${chosen.min}`;
+                            h2El.textContent = chosen.title;
+                            badgeEl.textContent = `⏱ ${chosen.min}`;
                             saveState();
                           }
 
                           sec.subTabs.forEach(st => {
                             const sBtn = document.createElement("button");
                             sBtn.type = "button";
-                            sBtn.className = "sub-tab-btn" + (activePart2SubTab === st.id ? " active" : "");
+                            sBtn.className = "sub-tab-btn" + (currentSubId === st.id ? " active" : "");
                             sBtn.textContent = st.tabLabel;
-                            sBtn.addEventListener("click", () => setPart2SubTab(st.id));
+                            sBtn.addEventListener("click", () => setSectionSubTab(st.id));
                             subButtons[st.id] = sBtn;
                             switcher.appendChild(sBtn);
 
                             const sPane = document.createElement("div");
-                            sPane.className = "sub-pane" + (activePart2SubTab === st.id ? " active" : "");
+                            sPane.className = "sub-pane" + (currentSubId === st.id ? " active" : "");
                             sPane.dataset.subpane = st.id;
+
+                            if (st.video) {
+                              sPane.appendChild(buildVideoCard(st.video));
+                            }
 
                             if (st.flashcards) {
                               sPane.appendChild(buildFlashcardsCard(st.flashcards));
@@ -3056,17 +3353,6 @@
                               <span class="badge-time">⏱ ${sec.min}</span>
                             </div>
                           `;
-
-                          if (sec.passage) {
-                            const pCard = document.createElement("div");
-                            pCard.className = "card";
-                            const pBox = document.createElement("div");
-                            pBox.className = "passage-box";
-                            pBox.innerHTML = `<h4>${sec.passage.title}</h4>` + sec.passage.paragraphs.map(p => `<p>${p}</p>`).join("");
-                            pCard.appendChild(pBox);
-                            bindVocabTooltips(pCard);
-                            wrap.appendChild(pCard);
-                          }
 
                           if (sec.biomimicry) {
                             wrap.appendChild(buildBiomimicryCard());
